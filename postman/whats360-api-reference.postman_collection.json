@@ -1,0 +1,2896 @@
+{
+  "info": {
+    "_postman_id": "6f1d9c2a-0000-4000-8000-000000000001",
+    "name": "Whats360 WhatsApp API — API Reference",
+    "description": "## Whats360 WhatsApp API — مرجع الطلبات\n\nBase URL: `https://whats360.live/api/v1`\n\n### المصادقة\n\nكل طلب محتاج باراميتر `token` في الـquery، وأغلب الطلبات كمان `instance_id` (معرّف الجهاز).\nالتوكن بتجيبه من صفحة Developers في لوحة whats360.live، وبيظهر مرة واحدة.\n\nالـauthorization متظبطة على مستوى الـcollection كـ**API Key** بالاسم `apiKey` ومن غير أي قيمة محفوظة،\nوبتتحقن في الباراميتر `token`. حط التوكن في متغير البيئة عندك ومتحطوش في الـcollection.\n\n> التوكن في الـURL ممكن يظهر في اللوجات. نادي الـAPI من السيرفر بتاعك بس.\n\n### شكل الرد\n\n```json\n{ \"success\": true, \"message\": \"...\", \"response\": {} }\n```\n\n```json\n{ \"success\": false, \"error\": \"error message\" }\n```\n\nحقول جوه `response` مش موثقة لكل endpoint. الأمثلة هنا بتوريك المظروف الموثق بس،\nمش حقول متخيلة.\n\n### أكواد الخطأ (من ملاحظات فنية، غير متحققة)\n\n| الكود | المعنى |\n|---|---|\n| 400 | طلب غير صحيح، زي باراميتر ناقص |\n| 401 | توكن غلط أو منتهي |\n| 403 | تجاوزت الحد (رسائل أو طلبات) |\n| 404 | الجهاز مش موجود |\n| 463 | مرتبط بالمستقبل — التفسير غير متحقق |\n| 500 | خطأ في السيرفر |\n\n### محتوى الـcollection\n\n| فولدر | عدد الطلبات |\n|---|---|\n| الرسائل — Messages | 5 |\n| الأجهزة والجلسات — Devices | 8 |\n| الحملات — Campaigns | 9 |\n\n### المصادر\n\n- https://whats360.live\n- https://github.com/whats360-api/whats360-api-docs (api-reference.md, campaigns.md, errors.md, openapi.yaml)\n- https://github.com/whats360-api/whats360-postman-collection\n\nمفيش أي توكن أو رقم تليفون حقيقي في الملف ده.\n",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "version": "1.0.0"
+  },
+  "auth": {
+    "type": "apikey",
+    "apikey": [
+      {
+        "key": "key",
+        "value": "token",
+        "type": "string"
+      },
+      {
+        "key": "value",
+        "value": "{{apiKey}}",
+        "type": "string"
+      },
+      {
+        "key": "in",
+        "value": "query",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://whats360.live/api/v1",
+      "type": "string"
+    },
+    {
+      "key": "apiKey",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "deviceId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "campaignId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "jid",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. الرسائل — Messages",
+      "item": [
+        {
+          "name": "إرسال نص — Send text",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/send-text?instance_id={{deviceId}}&jid={{jid}}&msg=Hello%20from%20Whats360%20API",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "send-text"
+              ],
+              "query": [
+                {
+                  "key": "instance_id",
+                  "value": "{{deviceId}}",
+                  "description": "معرّف الجهاز (رقم واتساب مربوط). من /instances."
+                },
+                {
+                  "key": "jid",
+                  "value": "{{jid}}",
+                  "description": "معرّف المحادثة. للرقم العادي: <الرقم بالصيغة الدولية>@s.whatsapp.net"
+                },
+                {
+                  "key": "msg",
+                  "value": "Hello from Whats360 API",
+                  "description": "نص الرسالة."
+                },
+                {
+                  "key": "sandbox",
+                  "value": "{{sandbox}}",
+                  "description": "باراميتر `sandbox=true` مذكور في لوحة المطورين للتجربة من غير إرسال حقيقي. غير متحقق منه، ومحدش يعتمد عليه في حماية أرقام حقيقية. معطّل هنا افتراضيًا.",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "بيبعت رسالة نص عادية من الجهاز المحدد.\n\n- `jid`: للرقم العادي `<الرقم بالصيغة الدولية>@s.whatsapp.net`.\n- `msg`: نص الرسالة.\n\nالتوكن بيتضاف تلقائي كباراميتر `token` في الـquery من authorization الـcollection (API Key، اسم المتغير `apiKey`، من غير أي قيمة محفوظة)."
+          },
+          "response": [
+            {
+              "name": "200 — شكل الرد الموثق",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/send-text?instance_id={{deviceId}}&jid={{jid}}&msg=Hello%20from%20Whats360%20API",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "send-text"
+                  ],
+                  "query": [
+                    {
+                      "key": "instance_id",
+                      "value": "{{deviceId}}",
+                      "description": "معرّف الجهاز (رقم واتساب مربوط). من /instances."
+                    },
+                    {
+                      "key": "jid",
+                      "value": "{{jid}}",
+                      "description": "معرّف المحادثة. للرقم العادي: <الرقم بالصيغة الدولية>@s.whatsapp.net"
+                    },
+                    {
+                      "key": "msg",
+                      "value": "Hello from Whats360 API",
+                      "description": "نص الرسالة."
+                    },
+                    {
+                      "key": "sandbox",
+                      "value": "{{sandbox}}",
+                      "description": "باراميتر `sandbox=true` مذكور في لوحة المطورين للتجربة من غير إرسال حقيقي. غير متحقق منه، ومحدش يعتمد عليه في حماية أرقام حقيقية. معطّل هنا افتراضيًا.",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"OK\",\n  \"response\": {}\n}"
+            },
+            {
+              "name": "خطأ — 400 / 401 / 403 / 404 / 463 / 500",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/send-text?instance_id={{deviceId}}&jid={{jid}}&msg=Hello%20from%20Whats360%20API",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "send-text"
+                  ],
+                  "query": [
+                    {
+                      "key": "instance_id",
+                      "value": "{{deviceId}}",
+                      "description": "معرّف الجهاز (رقم واتساب مربوط). من /instances."
+                    },
+                    {
+                      "key": "jid",
+                      "value": "{{jid}}",
+                      "description": "معرّف المحادثة. للرقم العادي: <الرقم بالصيغة الدولية>@s.whatsapp.net"
+                    },
+                    {
+                      "key": "msg",
+                      "value": "Hello from Whats360 API",
+                      "description": "نص الرسالة."
+                    },
+                    {
+                      "key": "sandbox",
+                      "value": "{{sandbox}}",
+                      "description": "باراميتر `sandbox=true` مذكور في لوحة المطورين للتجربة من غير إرسال حقيقي. غير متحقق منه، ومحدش يعتمد عليه في حماية أرقام حقيقية. معطّل هنا افتراضيًا.",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "status": "Error",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": false,\n  \"error\": \"error message\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "إرسال صورة — Send image",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/send-image?instance_id={{deviceId}}&jid={{jid}}&imageurl=https://example.com/image.jpg&caption=Caption%20text",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "send-image"
+              ],
+              "query": [
+                {
+                  "key": "instance_id",
+                  "value": "{{deviceId}}",
+                  "description": "معرّف الجهاز."
+                },
+                {
+                  "key": "jid",
+                  "value": "{{jid}}",
+                  "description": "معرّف المحادثة."
+                },
+                {
+                  "key": "imageurl",
+                  "value": "https://example.com/image.jpg",
+                  "description": "رابط مباشر متاح للعامة للصورة."
+                },
+                {
+                  "key": "caption",
+                  "value": "Caption text",
+                  "description": "تعليق على الصورة (اختياري)."
+                }
+              ]
+            },
+            "description": "بيبعت صورة من رابط مباشر متاح للعامة.\n\n`caption` اختياري. لازم الرابط يفتح من غير تسجيل دخول.\n\nالتوكن بيتضاف تلقائي كباراميتر `token` في الـquery من authorization الـcollection (API Key، اسم المتغير `apiKey`، من غير أي قيمة محفوظة)."
+          },
+          "response": [
+            {
+              "name": "200 — شكل الرد الموثق",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/send-image?instance_id={{deviceId}}&jid={{jid}}&imageurl=https://example.com/image.jpg&caption=Caption%20text",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "send-image"
+                  ],
+                  "query": [
+                    {
+                      "key": "instance_id",
+                      "value": "{{deviceId}}",
+                      "description": "معرّف الجهاز."
+                    },
+                    {
+                      "key": "jid",
+                      "value": "{{jid}}",
+                      "description": "معرّف المحادثة."
+                    },
+                    {
+                      "key": "imageurl",
+                      "value": "https://example.com/image.jpg",
+                      "description": "رابط مباشر متاح للعامة للصورة."
+                    },
+                    {
+                      "key": "caption",
+                      "value": "Caption text",
+                      "description": "تعليق على الصورة (اختياري)."
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"OK\",\n  \"response\": {}\n}"
+            },
+            {
+              "name": "خطأ — 400 / 401 / 403 / 404 / 463 / 500",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/send-image?instance_id={{deviceId}}&jid={{jid}}&imageurl=https://example.com/image.jpg&caption=Caption%20text",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "send-image"
+                  ],
+                  "query": [
+                    {
+                      "key": "instance_id",
+                      "value": "{{deviceId}}",
+                      "description": "معرّف الجهاز."
+                    },
+                    {
+                      "key": "jid",
+                      "value": "{{jid}}",
+                      "description": "معرّف المحادثة."
+                    },
+                    {
+                      "key": "imageurl",
+                      "value": "https://example.com/image.jpg",
+                      "description": "رابط مباشر متاح للعامة للصورة."
+                    },
+                    {
+                      "key": "caption",
+                      "value": "Caption text",
+                      "description": "تعليق على الصورة (اختياري)."
+                    }
+                  ]
+                }
+              },
+              "status": "Error",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": false,\n  \"error\": \"error message\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "إرسال فيديو — Send video",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/send-video?instance_id={{deviceId}}&jid={{jid}}&videourl=https://example.com/video.mp4&caption=Caption%20text",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "send-video"
+              ],
+              "query": [
+                {
+                  "key": "instance_id",
+                  "value": "{{deviceId}}",
+                  "description": "معرّف الجهاز."
+                },
+                {
+                  "key": "jid",
+                  "value": "{{jid}}",
+                  "description": "معرّف المحادثة."
+                },
+                {
+                  "key": "videourl",
+                  "value": "https://example.com/video.mp4",
+                  "description": "رابط مباشر متاح للعامة للفيديو."
+                },
+                {
+                  "key": "caption",
+                  "value": "Caption text",
+                  "description": "تعليق على الفيديو (اختياري)."
+                }
+              ]
+            },
+            "description": "بيبعت فيديو من رابط مباشر متاح للعامة. `caption` اختياري.\n\nالتوكن بيتضاف تلقائي كباراميتر `token` في الـquery من authorization الـcollection (API Key، اسم المتغير `apiKey`، من غير أي قيمة محفوظة)."
+          },
+          "response": [
+            {
+              "name": "200 — شكل الرد الموثق",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/send-video?instance_id={{deviceId}}&jid={{jid}}&videourl=https://example.com/video.mp4&caption=Caption%20text",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "send-video"
+                  ],
+                  "query": [
+                    {
+                      "key": "instance_id",
+                      "value": "{{deviceId}}",
+                      "description": "معرّف الجهاز."
+                    },
+                    {
+                      "key": "jid",
+                      "value": "{{jid}}",
+                      "description": "معرّف المحادثة."
+                    },
+                    {
+                      "key": "videourl",
+                      "value": "https://example.com/video.mp4",
+                      "description": "رابط مباشر متاح للعامة للفيديو."
+                    },
+                    {
+                      "key": "caption",
+                      "value": "Caption text",
+                      "description": "تعليق على الفيديو (اختياري)."
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"OK\",\n  \"response\": {}\n}"
+            },
+            {
+              "name": "خطأ — 400 / 401 / 403 / 404 / 463 / 500",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/send-video?instance_id={{deviceId}}&jid={{jid}}&videourl=https://example.com/video.mp4&caption=Caption%20text",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "send-video"
+                  ],
+                  "query": [
+                    {
+                      "key": "instance_id",
+                      "value": "{{deviceId}}",
+                      "description": "معرّف الجهاز."
+                    },
+                    {
+                      "key": "jid",
+                      "value": "{{jid}}",
+                      "description": "معرّف المحادثة."
+                    },
+                    {
+                      "key": "videourl",
+                      "value": "https://example.com/video.mp4",
+                      "description": "رابط مباشر متاح للعامة للفيديو."
+                    },
+                    {
+                      "key": "caption",
+                      "value": "Caption text",
+                      "description": "تعليق على الفيديو (اختياري)."
+                    }
+                  ]
+                }
+              },
+              "status": "Error",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": false,\n  \"error\": \"error message\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "إرسال صوت — Send audio",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/send-audio?instance_id={{deviceId}}&jid={{jid}}&audiourl=https://example.com/audio.mp3",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "send-audio"
+              ],
+              "query": [
+                {
+                  "key": "instance_id",
+                  "value": "{{deviceId}}",
+                  "description": "معرّف الجهاز."
+                },
+                {
+                  "key": "jid",
+                  "value": "{{jid}}",
+                  "description": "معرّف المحادثة."
+                },
+                {
+                  "key": "audiourl",
+                  "value": "https://example.com/audio.mp3",
+                  "description": "رابط مباشر متاح للعامة للملف الصوتي."
+                }
+              ]
+            },
+            "description": "بيبعت ملف صوتي من رابط مباشر متاح للعامة. مفيش `caption` في التوثيق.\n\nالتوكن بيتضاف تلقائي كباراميتر `token` في الـquery من authorization الـcollection (API Key، اسم المتغير `apiKey`، من غير أي قيمة محفوظة)."
+          },
+          "response": [
+            {
+              "name": "200 — شكل الرد الموثق",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/send-audio?instance_id={{deviceId}}&jid={{jid}}&audiourl=https://example.com/audio.mp3",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "send-audio"
+                  ],
+                  "query": [
+                    {
+                      "key": "instance_id",
+                      "value": "{{deviceId}}",
+                      "description": "معرّف الجهاز."
+                    },
+                    {
+                      "key": "jid",
+                      "value": "{{jid}}",
+                      "description": "معرّف المحادثة."
+                    },
+                    {
+                      "key": "audiourl",
+                      "value": "https://example.com/audio.mp3",
+                      "description": "رابط مباشر متاح للعامة للملف الصوتي."
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"OK\",\n  \"response\": {}\n}"
+            },
+            {
+              "name": "خطأ — 400 / 401 / 403 / 404 / 463 / 500",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/send-audio?instance_id={{deviceId}}&jid={{jid}}&audiourl=https://example.com/audio.mp3",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "send-audio"
+                  ],
+                  "query": [
+                    {
+                      "key": "instance_id",
+                      "value": "{{deviceId}}",
+                      "description": "معرّف الجهاز."
+                    },
+                    {
+                      "key": "jid",
+                      "value": "{{jid}}",
+                      "description": "معرّف المحادثة."
+                    },
+                    {
+                      "key": "audiourl",
+                      "value": "https://example.com/audio.mp3",
+                      "description": "رابط مباشر متاح للعامة للملف الصوتي."
+                    }
+                  ]
+                }
+              },
+              "status": "Error",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": false,\n  \"error\": \"error message\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "إرسال مستند — Send document",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/send-doc?instance_id={{deviceId}}&jid={{jid}}&docurl=https://example.com/file.pdf&caption=Caption%20text",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "send-doc"
+              ],
+              "query": [
+                {
+                  "key": "instance_id",
+                  "value": "{{deviceId}}",
+                  "description": "معرّف الجهاز."
+                },
+                {
+                  "key": "jid",
+                  "value": "{{jid}}",
+                  "description": "معرّف المحادثة."
+                },
+                {
+                  "key": "docurl",
+                  "value": "https://example.com/file.pdf",
+                  "description": "رابط مباشر متاح للعامة للمستند."
+                },
+                {
+                  "key": "caption",
+                  "value": "Caption text",
+                  "description": "تعليق على المستند (اختياري)."
+                }
+              ]
+            },
+            "description": "بيبعت مستند من رابط مباشر متاح للعامة. `caption` اختياري.\n\nالتوكن بيتضاف تلقائي كباراميتر `token` في الـquery من authorization الـcollection (API Key، اسم المتغير `apiKey`، من غير أي قيمة محفوظة)."
+          },
+          "response": [
+            {
+              "name": "200 — شكل الرد الموثق",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/send-doc?instance_id={{deviceId}}&jid={{jid}}&docurl=https://example.com/file.pdf&caption=Caption%20text",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "send-doc"
+                  ],
+                  "query": [
+                    {
+                      "key": "instance_id",
+                      "value": "{{deviceId}}",
+                      "description": "معرّف الجهاز."
+                    },
+                    {
+                      "key": "jid",
+                      "value": "{{jid}}",
+                      "description": "معرّف المحادثة."
+                    },
+                    {
+                      "key": "docurl",
+                      "value": "https://example.com/file.pdf",
+                      "description": "رابط مباشر متاح للعامة للمستند."
+                    },
+                    {
+                      "key": "caption",
+                      "value": "Caption text",
+                      "description": "تعليق على المستند (اختياري)."
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"OK\",\n  \"response\": {}\n}"
+            },
+            {
+              "name": "خطأ — 400 / 401 / 403 / 404 / 463 / 500",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/send-doc?instance_id={{deviceId}}&jid={{jid}}&docurl=https://example.com/file.pdf&caption=Caption%20text",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "send-doc"
+                  ],
+                  "query": [
+                    {
+                      "key": "instance_id",
+                      "value": "{{deviceId}}",
+                      "description": "معرّف الجهاز."
+                    },
+                    {
+                      "key": "jid",
+                      "value": "{{jid}}",
+                      "description": "معرّف المحادثة."
+                    },
+                    {
+                      "key": "docurl",
+                      "value": "https://example.com/file.pdf",
+                      "description": "رابط مباشر متاح للعامة للمستند."
+                    },
+                    {
+                      "key": "caption",
+                      "value": "Caption text",
+                      "description": "تعليق على المستند (اختياري)."
+                    }
+                  ]
+                }
+              },
+              "status": "Error",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": false,\n  \"error\": \"error message\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "2. الأجهزة والجلسات — Devices",
+      "item": [
+        {
+          "name": "عرض كل الأجهزة — List devices",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/instances",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "instances"
+              ],
+              "query": [
+                {
+                  "key": "instance_id",
+                  "value": "",
+                  "description": "مش مطلوب هنا. الباراميتر الوحيد الموثق: token.",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "بيرجّع الأجهزة (أرقام واتساب) المربوطة بالحساب.\n\nده أبسط طلب تتأكد بيه إن التوكن شغال: لو رجع 200 يبقى التوكن مقبول، ولو رجع 401 يبقى التوكن غلط أو منتهي.\n\nشكل الحقول جوه `response` مش موثق، فخد `instance_id` من الرد أو من اللوحة.\n\nالتوكن بيتضاف تلقائي كباراميتر `token` في الـquery من authorization الـcollection (API Key، اسم المتغير `apiKey`، من غير أي قيمة محفوظة)."
+          },
+          "response": [
+            {
+              "name": "200 — شكل الرد الموثق",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/instances",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "instances"
+                  ],
+                  "query": [
+                    {
+                      "key": "instance_id",
+                      "value": "",
+                      "description": "مش مطلوب هنا. الباراميتر الوحيد الموثق: token.",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"OK\",\n  \"response\": {}\n}"
+            },
+            {
+              "name": "خطأ — 400 / 401 / 403 / 404 / 463 / 500",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/instances",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "instances"
+                  ],
+                  "query": [
+                    {
+                      "key": "instance_id",
+                      "value": "",
+                      "description": "مش مطلوب هنا. الباراميتر الوحيد الموثق: token.",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "status": "Error",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": false,\n  \"error\": \"error message\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "إنشاء جهاز — Create device",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/instances/create?id=example-device-01&name=Example%20device",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "instances",
+                "create"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "example-device-01",
+                  "description": "معرّف الجهاز الجديد اللي تختاره انت."
+                },
+                {
+                  "key": "name",
+                  "value": "Example device",
+                  "description": "اسم للجهاز (اختياري)."
+                }
+              ]
+            },
+            "description": "بينشئ جهاز جديد بالمعرّف اللي تختاره في `id`، واسم اختياري في `name`.\n\nبعد الإنشاء تحتاج /instances/connect وبعدها QR.\n\nالتوكن بيتضاف تلقائي كباراميتر `token` في الـquery من authorization الـcollection (API Key، اسم المتغير `apiKey`، من غير أي قيمة محفوظة)."
+          },
+          "response": [
+            {
+              "name": "200 — شكل الرد الموثق",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/instances/create?id=example-device-01&name=Example%20device",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "instances",
+                    "create"
+                  ],
+                  "query": [
+                    {
+                      "key": "id",
+                      "value": "example-device-01",
+                      "description": "معرّف الجهاز الجديد اللي تختاره انت."
+                    },
+                    {
+                      "key": "name",
+                      "value": "Example device",
+                      "description": "اسم للجهاز (اختياري)."
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"OK\",\n  \"response\": {}\n}"
+            },
+            {
+              "name": "خطأ — 400 / 401 / 403 / 404 / 463 / 500",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/instances/create?id=example-device-01&name=Example%20device",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "instances",
+                    "create"
+                  ],
+                  "query": [
+                    {
+                      "key": "id",
+                      "value": "example-device-01",
+                      "description": "معرّف الجهاز الجديد اللي تختاره انت."
+                    },
+                    {
+                      "key": "name",
+                      "value": "Example device",
+                      "description": "اسم للجهاز (اختياري)."
+                    }
+                  ]
+                }
+              },
+              "status": "Error",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": false,\n  \"error\": \"error message\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "ربط / تشغيل جهاز — Connect device",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/instances/connect?instance_id={{deviceId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "instances",
+                "connect"
+              ],
+              "query": [
+                {
+                  "key": "instance_id",
+                  "value": "{{deviceId}}",
+                  "description": "معرّف الجهاز."
+                }
+              ]
+            },
+            "description": "بيبدأ ربط الجهاز بواتساب. بعدها هات الكود من /instances/qr أو افتح /instances/qr-page في المتصفح وامسحه من التليفون.\n\nالتوكن بيتضاف تلقائي كباراميتر `token` في الـquery من authorization الـcollection (API Key، اسم المتغير `apiKey`، من غير أي قيمة محفوظة)."
+          },
+          "response": [
+            {
+              "name": "200 — شكل الرد الموثق",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/instances/connect?instance_id={{deviceId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "instances",
+                    "connect"
+                  ],
+                  "query": [
+                    {
+                      "key": "instance_id",
+                      "value": "{{deviceId}}",
+                      "description": "معرّف الجهاز."
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"OK\",\n  \"response\": {}\n}"
+            },
+            {
+              "name": "خطأ — 400 / 401 / 403 / 404 / 463 / 500",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/instances/connect?instance_id={{deviceId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "instances",
+                    "connect"
+                  ],
+                  "query": [
+                    {
+                      "key": "instance_id",
+                      "value": "{{deviceId}}",
+                      "description": "معرّف الجهاز."
+                    }
+                  ]
+                }
+              },
+              "status": "Error",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": false,\n  \"error\": \"error message\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "إيقاف جهاز — Disconnect device",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/instances/disconnect?instance_id={{deviceId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "instances",
+                "disconnect"
+              ],
+              "query": [
+                {
+                  "key": "instance_id",
+                  "value": "{{deviceId}}",
+                  "description": "معرّف الجهاز."
+                }
+              ]
+            },
+            "description": "بيوقف الجهاز فعليًا (تغيير حالة حقيقي، مش قراءة).\n\n**استخدم جهاز تجريبي.** الإيقاف بيقطع الإرسال من الرقم ده.\n\nالتوكن بيتضاف تلقائي كباراميتر `token` في الـquery من authorization الـcollection (API Key، اسم المتغير `apiKey`، من غير أي قيمة محفوظة)."
+          },
+          "response": [
+            {
+              "name": "200 — شكل الرد الموثق",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/instances/disconnect?instance_id={{deviceId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "instances",
+                    "disconnect"
+                  ],
+                  "query": [
+                    {
+                      "key": "instance_id",
+                      "value": "{{deviceId}}",
+                      "description": "معرّف الجهاز."
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"OK\",\n  \"response\": {}\n}"
+            },
+            {
+              "name": "خطأ — 400 / 401 / 403 / 404 / 463 / 500",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/instances/disconnect?instance_id={{deviceId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "instances",
+                    "disconnect"
+                  ],
+                  "query": [
+                    {
+                      "key": "instance_id",
+                      "value": "{{deviceId}}",
+                      "description": "معرّف الجهاز."
+                    }
+                  ]
+                }
+              },
+              "status": "Error",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": false,\n  \"error\": \"error message\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "حالة الجهاز — Device status",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/instances/status?instance_id={{deviceId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "instances",
+                "status"
+              ],
+              "query": [
+                {
+                  "key": "instance_id",
+                  "value": "{{deviceId}}",
+                  "description": "معرّف الجهاز."
+                }
+              ]
+            },
+            "description": "بيرجّع حالة الجهاز (متصل / مش متصل).\n\nحقول الرد جوه `response` مش موثقة بالتفصيل، فاقرأ الحالة الفعلية من الرد أو من اللوحة.\n\nالتوكن بيتضاف تلقائي كباراميتر `token` في الـquery من authorization الـcollection (API Key، اسم المتغير `apiKey`، من غير أي قيمة محفوظة)."
+          },
+          "response": [
+            {
+              "name": "200 — شكل الرد الموثق",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/instances/status?instance_id={{deviceId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "instances",
+                    "status"
+                  ],
+                  "query": [
+                    {
+                      "key": "instance_id",
+                      "value": "{{deviceId}}",
+                      "description": "معرّف الجهاز."
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"OK\",\n  \"response\": {}\n}"
+            },
+            {
+              "name": "خطأ — 400 / 401 / 403 / 404 / 463 / 500",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/instances/status?instance_id={{deviceId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "instances",
+                    "status"
+                  ],
+                  "query": [
+                    {
+                      "key": "instance_id",
+                      "value": "{{deviceId}}",
+                      "description": "معرّف الجهاز."
+                    }
+                  ]
+                }
+              },
+              "status": "Error",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": false,\n  \"error\": \"error message\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "كود QR (JSON) — Device QR",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/instances/qr?instance_id={{deviceId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "instances",
+                "qr"
+              ],
+              "query": [
+                {
+                  "key": "instance_id",
+                  "value": "{{deviceId}}",
+                  "description": "معرّف الجهاز."
+                }
+              ]
+            },
+            "description": "بيرجّع كود QR في JSON لربط الجهاز.\n\nالتوكن بيتضاف تلقائي كباراميتر `token` في الـquery من authorization الـcollection (API Key، اسم المتغير `apiKey`، من غير أي قيمة محفوظة)."
+          },
+          "response": [
+            {
+              "name": "200 — شكل الرد الموثق",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/instances/qr?instance_id={{deviceId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "instances",
+                    "qr"
+                  ],
+                  "query": [
+                    {
+                      "key": "instance_id",
+                      "value": "{{deviceId}}",
+                      "description": "معرّف الجهاز."
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"OK\",\n  \"response\": {}\n}"
+            },
+            {
+              "name": "خطأ — 400 / 401 / 403 / 404 / 463 / 500",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/instances/qr?instance_id={{deviceId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "instances",
+                    "qr"
+                  ],
+                  "query": [
+                    {
+                      "key": "instance_id",
+                      "value": "{{deviceId}}",
+                      "description": "معرّف الجهاز."
+                    }
+                  ]
+                }
+              },
+              "status": "Error",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": false,\n  \"error\": \"error message\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "صفحة QR تفاعلية — QR page",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/instances/qr-page?instance_id={{deviceId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "instances",
+                "qr-page"
+              ],
+              "query": [
+                {
+                  "key": "instance_id",
+                  "value": "{{deviceId}}",
+                  "description": "معرّف الجهاز."
+                }
+              ]
+            },
+            "description": "صفحة QR تفتحها في المتصفح وامسحها من واتساب على التليفون.\n\nدي صفحة HTML مش رد JSON، فافتحها من زرار Send وفيها تبويب Preview (في Postman: Send and Download أو افتح الرابط في المتصفح).\n\nالتوكن بيتضاف تلقائي كباراميتر `token` في الـquery من authorization الـcollection (API Key، اسم المتغير `apiKey`، من غير أي قيمة محفوظة)."
+          },
+          "response": [
+            {
+              "name": "200 — شكل الرد الموثق",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/instances/qr-page?instance_id={{deviceId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "instances",
+                    "qr-page"
+                  ],
+                  "query": [
+                    {
+                      "key": "instance_id",
+                      "value": "{{deviceId}}",
+                      "description": "معرّف الجهاز."
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"OK\",\n  \"response\": {}\n}"
+            },
+            {
+              "name": "خطأ — 400 / 401 / 403 / 404 / 463 / 500",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/instances/qr-page?instance_id={{deviceId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "instances",
+                    "qr-page"
+                  ],
+                  "query": [
+                    {
+                      "key": "instance_id",
+                      "value": "{{deviceId}}",
+                      "description": "معرّف الجهاز."
+                    }
+                  ]
+                }
+              },
+              "status": "Error",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": false,\n  \"error\": \"error message\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "حذف جهاز — Delete device (destructive)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/instances/delete?instance_id={{deviceId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "instances",
+                "delete"
+              ],
+              "query": [
+                {
+                  "key": "instance_id",
+                  "value": "{{deviceId}}",
+                  "description": "معرّف الجهاز."
+                }
+              ]
+            },
+            "description": "بيحذف الجهاز نهائيًا. **مش للاستخدام على جهاز شغال.**\n\nمفيش تراجع موثق، فجرّبه على جهاز تجريبي بس.\n\nالتوكن بيتضاف تلقائي كباراميتر `token` في الـquery من authorization الـcollection (API Key، اسم المتغير `apiKey`، من غير أي قيمة محفوظة)."
+          },
+          "response": [
+            {
+              "name": "200 — شكل الرد الموثق",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/instances/delete?instance_id={{deviceId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "instances",
+                    "delete"
+                  ],
+                  "query": [
+                    {
+                      "key": "instance_id",
+                      "value": "{{deviceId}}",
+                      "description": "معرّف الجهاز."
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"OK\",\n  \"response\": {}\n}"
+            },
+            {
+              "name": "خطأ — 400 / 401 / 403 / 404 / 463 / 500",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/instances/delete?instance_id={{deviceId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "instances",
+                    "delete"
+                  ],
+                  "query": [
+                    {
+                      "key": "instance_id",
+                      "value": "{{deviceId}}",
+                      "description": "معرّف الجهاز."
+                    }
+                  ]
+                }
+              },
+              "status": "Error",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": false,\n  \"error\": \"error message\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "3. الحملات — Campaigns",
+      "item": [
+        {
+          "name": "عرض الحملات — List campaigns",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/campaigns?instance_id={{deviceId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "campaigns"
+              ],
+              "query": [
+                {
+                  "key": "instance_id",
+                  "value": "{{deviceId}}",
+                  "description": "معرّف الجهاز."
+                }
+              ]
+            },
+            "description": "بيرجّع حملات الجهاز ده.\n\nالتوكن بيتضاف تلقائي كباراميتر `token` في الـquery من authorization الـcollection (API Key، اسم المتغير `apiKey`، من غير أي قيمة محفوظة)."
+          },
+          "response": [
+            {
+              "name": "200 — شكل الرد الموثق",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/campaigns?instance_id={{deviceId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "campaigns"
+                  ],
+                  "query": [
+                    {
+                      "key": "instance_id",
+                      "value": "{{deviceId}}",
+                      "description": "معرّف الجهاز."
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"OK\",\n  \"response\": {}\n}"
+            },
+            {
+              "name": "خطأ — 400 / 401 / 403 / 404 / 463 / 500",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/campaigns?instance_id={{deviceId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "campaigns"
+                  ],
+                  "query": [
+                    {
+                      "key": "instance_id",
+                      "value": "{{deviceId}}",
+                      "description": "معرّف الجهاز."
+                    }
+                  ]
+                }
+              },
+              "status": "Error",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": false,\n  \"error\": \"error message\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "إنشاء حملة — Create campaign",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/campaigns/create?instance_id={{deviceId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "campaigns",
+                "create"
+              ],
+              "query": [
+                {
+                  "key": "instance_id",
+                  "value": "{{deviceId}}",
+                  "description": "معرّف الجهاز."
+                }
+              ]
+            },
+            "description": "بينشئ حملة بجسم JSON.\n\nالحقول الموثقة في المثال الرسمي: `name` و`message_content`. `message_content` بيدعم متغيرات زي `{{name}}`.\n\n`{{name}}` هنا متغير بتاع Whats360 مش متغير Postman: لو Postman سألك عنه سيبه زي ما هو.\n\nحقول تانية زي `daily_limit` و`batch_size` و`send_hour_start` موجودة في campaigns.md لكنها من ملاحظات فنية مش متحققة، فمش محطوطة هنا.\n\nالتوكن بيتضاف تلقائي كباراميتر `token` في الـquery من authorization الـcollection (API Key، اسم المتغير `apiKey`، من غير أي قيمة محفوظة).",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"example-campaign\",\n  \"message_content\": \"Hello {{name}}, your order is on the way\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "200 — شكل الرد الموثق",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/campaigns/create?instance_id={{deviceId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "campaigns",
+                    "create"
+                  ],
+                  "query": [
+                    {
+                      "key": "instance_id",
+                      "value": "{{deviceId}}",
+                      "description": "معرّف الجهاز."
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"OK\",\n  \"response\": {}\n}"
+            },
+            {
+              "name": "خطأ — 400 / 401 / 403 / 404 / 463 / 500",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/campaigns/create?instance_id={{deviceId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "campaigns",
+                    "create"
+                  ],
+                  "query": [
+                    {
+                      "key": "instance_id",
+                      "value": "{{deviceId}}",
+                      "description": "معرّف الجهاز."
+                    }
+                  ]
+                }
+              },
+              "status": "Error",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": false,\n  \"error\": \"error message\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "إضافة مستقبلين — Add recipients",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/campaigns/recipients?instance_id={{deviceId}}&campaign_id={{campaignId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "campaigns",
+                "recipients"
+              ],
+              "query": [
+                {
+                  "key": "instance_id",
+                  "value": "{{deviceId}}",
+                  "description": "معرّف الجهاز."
+                },
+                {
+                  "key": "campaign_id",
+                  "value": "{{campaignId}}",
+                  "description": "معرّف الحملة اللي رجعت من /campaigns/create."
+                }
+              ]
+            },
+            "description": "بيضيف مستقبلين للحملة.\n\n**شكل الجسم ده جاي من ملاحظات فنية مش من الـAPI الحي**، ومفيش حد أقصى موثق لعدد المستقبلين في الطلب الواحد. جرّب بعدد صغير الأول.\n\nالأرقام هنا بديلة (أصفار). حط أرقام موافقة على استقبال رسائلك بس.\n\nالتوكن بيتضاف تلقائي كباراميتر `token` في الـquery من authorization الـcollection (API Key، اسم المتغير `apiKey`، من غير أي قيمة محفوظة).",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"recipients\": [\n    {\n      \"phone\": \"000000000001\",\n      \"name\": \"Example one\"\n    },\n    {\n      \"phone\": \"000000000002\",\n      \"name\": \"Example two\",\n      \"variables\": {\n        \"name\": \"Example two\"\n      }\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "200 — شكل الرد الموثق",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/campaigns/recipients?instance_id={{deviceId}}&campaign_id={{campaignId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "campaigns",
+                    "recipients"
+                  ],
+                  "query": [
+                    {
+                      "key": "instance_id",
+                      "value": "{{deviceId}}",
+                      "description": "معرّف الجهاز."
+                    },
+                    {
+                      "key": "campaign_id",
+                      "value": "{{campaignId}}",
+                      "description": "معرّف الحملة اللي رجعت من /campaigns/create."
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"OK\",\n  \"response\": {}\n}"
+            },
+            {
+              "name": "خطأ — 400 / 401 / 403 / 404 / 463 / 500",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/campaigns/recipients?instance_id={{deviceId}}&campaign_id={{campaignId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "campaigns",
+                    "recipients"
+                  ],
+                  "query": [
+                    {
+                      "key": "instance_id",
+                      "value": "{{deviceId}}",
+                      "description": "معرّف الجهاز."
+                    },
+                    {
+                      "key": "campaign_id",
+                      "value": "{{campaignId}}",
+                      "description": "معرّف الحملة اللي رجعت من /campaigns/create."
+                    }
+                  ]
+                }
+              },
+              "status": "Error",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": false,\n  \"error\": \"error message\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "تشغيل الحملة — Start campaign",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/campaigns/start?instance_id={{deviceId}}&campaign_id={{campaignId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "campaigns",
+                "start"
+              ],
+              "query": [
+                {
+                  "key": "instance_id",
+                  "value": "{{deviceId}}",
+                  "description": "معرّف الجهاز."
+                },
+                {
+                  "key": "campaign_id",
+                  "value": "{{campaignId}}",
+                  "description": "معرّف الحملة."
+                },
+                {
+                  "key": "sandbox",
+                  "value": "{{sandbox}}",
+                  "description": "باراميتر `sandbox=true` مذكور في لوحة المطورين للتجربة من غير إرسال حقيقي. غير متحقق منه، ومحدش يعتمد عليه في حماية أرقام حقيقية. معطّل هنا افتراضيًا.",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "بيشغّل الحملة، وده **بيبعت رسائل حقيقية** للمستقبلين.\n\nاتأكد من المستقبلين والجهاز وساعات الإرسال قبل التشغيل. إنشاء مسودة مش اختبار توصيل.\n\nالتوكن بيتضاف تلقائي كباراميتر `token` في الـquery من authorization الـcollection (API Key، اسم المتغير `apiKey`، من غير أي قيمة محفوظة)."
+          },
+          "response": [
+            {
+              "name": "200 — شكل الرد الموثق",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/campaigns/start?instance_id={{deviceId}}&campaign_id={{campaignId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "campaigns",
+                    "start"
+                  ],
+                  "query": [
+                    {
+                      "key": "instance_id",
+                      "value": "{{deviceId}}",
+                      "description": "معرّف الجهاز."
+                    },
+                    {
+                      "key": "campaign_id",
+                      "value": "{{campaignId}}",
+                      "description": "معرّف الحملة."
+                    },
+                    {
+                      "key": "sandbox",
+                      "value": "{{sandbox}}",
+                      "description": "باراميتر `sandbox=true` مذكور في لوحة المطورين للتجربة من غير إرسال حقيقي. غير متحقق منه، ومحدش يعتمد عليه في حماية أرقام حقيقية. معطّل هنا افتراضيًا.",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"OK\",\n  \"response\": {}\n}"
+            },
+            {
+              "name": "خطأ — 400 / 401 / 403 / 404 / 463 / 500",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/campaigns/start?instance_id={{deviceId}}&campaign_id={{campaignId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "campaigns",
+                    "start"
+                  ],
+                  "query": [
+                    {
+                      "key": "instance_id",
+                      "value": "{{deviceId}}",
+                      "description": "معرّف الجهاز."
+                    },
+                    {
+                      "key": "campaign_id",
+                      "value": "{{campaignId}}",
+                      "description": "معرّف الحملة."
+                    },
+                    {
+                      "key": "sandbox",
+                      "value": "{{sandbox}}",
+                      "description": "باراميتر `sandbox=true` مذكور في لوحة المطورين للتجربة من غير إرسال حقيقي. غير متحقق منه، ومحدش يعتمد عليه في حماية أرقام حقيقية. معطّل هنا افتراضيًا.",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "status": "Error",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": false,\n  \"error\": \"error message\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "إيقاف مؤقت — Pause campaign",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/campaigns/pause?instance_id={{deviceId}}&campaign_id={{campaignId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "campaigns",
+                "pause"
+              ],
+              "query": [
+                {
+                  "key": "instance_id",
+                  "value": "{{deviceId}}",
+                  "description": "معرّف الجهاز."
+                },
+                {
+                  "key": "campaign_id",
+                  "value": "{{campaignId}}",
+                  "description": "معرّف الحملة."
+                }
+              ]
+            },
+            "description": "بيوقف الحملة مؤقتًا (وقفة قابلة للاستكمال بـresume).\n\nالتوكن بيتضاف تلقائي كباراميتر `token` في الـquery من authorization الـcollection (API Key، اسم المتغير `apiKey`، من غير أي قيمة محفوظة)."
+          },
+          "response": [
+            {
+              "name": "200 — شكل الرد الموثق",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/campaigns/pause?instance_id={{deviceId}}&campaign_id={{campaignId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "campaigns",
+                    "pause"
+                  ],
+                  "query": [
+                    {
+                      "key": "instance_id",
+                      "value": "{{deviceId}}",
+                      "description": "معرّف الجهاز."
+                    },
+                    {
+                      "key": "campaign_id",
+                      "value": "{{campaignId}}",
+                      "description": "معرّف الحملة."
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"OK\",\n  \"response\": {}\n}"
+            },
+            {
+              "name": "خطأ — 400 / 401 / 403 / 404 / 463 / 500",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/campaigns/pause?instance_id={{deviceId}}&campaign_id={{campaignId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "campaigns",
+                    "pause"
+                  ],
+                  "query": [
+                    {
+                      "key": "instance_id",
+                      "value": "{{deviceId}}",
+                      "description": "معرّف الجهاز."
+                    },
+                    {
+                      "key": "campaign_id",
+                      "value": "{{campaignId}}",
+                      "description": "معرّف الحملة."
+                    }
+                  ]
+                }
+              },
+              "status": "Error",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": false,\n  \"error\": \"error message\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "استكمال — Resume campaign",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/campaigns/resume?instance_id={{deviceId}}&campaign_id={{campaignId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "campaigns",
+                "resume"
+              ],
+              "query": [
+                {
+                  "key": "instance_id",
+                  "value": "{{deviceId}}",
+                  "description": "معرّف الجهاز."
+                },
+                {
+                  "key": "campaign_id",
+                  "value": "{{campaignId}}",
+                  "description": "معرّف الحملة."
+                }
+              ]
+            },
+            "description": "بيكمّل حملة متوقفة مؤقتًا.\n\nالتوكن بيتضاف تلقائي كباراميتر `token` في الـquery من authorization الـcollection (API Key، اسم المتغير `apiKey`، من غير أي قيمة محفوظة)."
+          },
+          "response": [
+            {
+              "name": "200 — شكل الرد الموثق",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/campaigns/resume?instance_id={{deviceId}}&campaign_id={{campaignId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "campaigns",
+                    "resume"
+                  ],
+                  "query": [
+                    {
+                      "key": "instance_id",
+                      "value": "{{deviceId}}",
+                      "description": "معرّف الجهاز."
+                    },
+                    {
+                      "key": "campaign_id",
+                      "value": "{{campaignId}}",
+                      "description": "معرّف الحملة."
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"OK\",\n  \"response\": {}\n}"
+            },
+            {
+              "name": "خطأ — 400 / 401 / 403 / 404 / 463 / 500",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/campaigns/resume?instance_id={{deviceId}}&campaign_id={{campaignId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "campaigns",
+                    "resume"
+                  ],
+                  "query": [
+                    {
+                      "key": "instance_id",
+                      "value": "{{deviceId}}",
+                      "description": "معرّف الجهاز."
+                    },
+                    {
+                      "key": "campaign_id",
+                      "value": "{{campaignId}}",
+                      "description": "معرّف الحملة."
+                    }
+                  ]
+                }
+              },
+              "status": "Error",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": false,\n  \"error\": \"error message\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "إيقاف / إلغاء — Stop campaign",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/campaigns/stop?instance_id={{deviceId}}&campaign_id={{campaignId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "campaigns",
+                "stop"
+              ],
+              "query": [
+                {
+                  "key": "instance_id",
+                  "value": "{{deviceId}}",
+                  "description": "معرّف الجهاز."
+                },
+                {
+                  "key": "campaign_id",
+                  "value": "{{campaignId}}",
+                  "description": "معرّف الحملة."
+                }
+              ]
+            },
+            "description": "بيوقف الحملة. الفرق بينه وبين pause إن pause وقفة مؤقتة، وده إيقاف/إلغاء حسب التوثيق (الفرق الدقيق مش موثق).\n\nالتوكن بيتضاف تلقائي كباراميتر `token` في الـquery من authorization الـcollection (API Key، اسم المتغير `apiKey`، من غير أي قيمة محفوظة)."
+          },
+          "response": [
+            {
+              "name": "200 — شكل الرد الموثق",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/campaigns/stop?instance_id={{deviceId}}&campaign_id={{campaignId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "campaigns",
+                    "stop"
+                  ],
+                  "query": [
+                    {
+                      "key": "instance_id",
+                      "value": "{{deviceId}}",
+                      "description": "معرّف الجهاز."
+                    },
+                    {
+                      "key": "campaign_id",
+                      "value": "{{campaignId}}",
+                      "description": "معرّف الحملة."
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"OK\",\n  \"response\": {}\n}"
+            },
+            {
+              "name": "خطأ — 400 / 401 / 403 / 404 / 463 / 500",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/campaigns/stop?instance_id={{deviceId}}&campaign_id={{campaignId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "campaigns",
+                    "stop"
+                  ],
+                  "query": [
+                    {
+                      "key": "instance_id",
+                      "value": "{{deviceId}}",
+                      "description": "معرّف الجهاز."
+                    },
+                    {
+                      "key": "campaign_id",
+                      "value": "{{campaignId}}",
+                      "description": "معرّف الحملة."
+                    }
+                  ]
+                }
+              },
+              "status": "Error",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": false,\n  \"error\": \"error message\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "حالة وإحصاءات الحملة — Campaign status",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/campaigns/status?instance_id={{deviceId}}&campaign_id={{campaignId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "campaigns",
+                "status"
+              ],
+              "query": [
+                {
+                  "key": "instance_id",
+                  "value": "{{deviceId}}",
+                  "description": "معرّف الجهاز."
+                },
+                {
+                  "key": "campaign_id",
+                  "value": "{{campaignId}}",
+                  "description": "معرّف الحملة."
+                }
+              ]
+            },
+            "description": "حالة الحملة وإحصاءاتها.\n\nدي أقرب حاجة موثقة لمتابعة الإرسال على مستوى الحملة. حالة رسالة واحدة مش عندها endpoint موثق (شوف README).\n\nالتوكن بيتضاف تلقائي كباراميتر `token` في الـquery من authorization الـcollection (API Key، اسم المتغير `apiKey`، من غير أي قيمة محفوظة)."
+          },
+          "response": [
+            {
+              "name": "200 — شكل الرد الموثق",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/campaigns/status?instance_id={{deviceId}}&campaign_id={{campaignId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "campaigns",
+                    "status"
+                  ],
+                  "query": [
+                    {
+                      "key": "instance_id",
+                      "value": "{{deviceId}}",
+                      "description": "معرّف الجهاز."
+                    },
+                    {
+                      "key": "campaign_id",
+                      "value": "{{campaignId}}",
+                      "description": "معرّف الحملة."
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"OK\",\n  \"response\": {}\n}"
+            },
+            {
+              "name": "خطأ — 400 / 401 / 403 / 404 / 463 / 500",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/campaigns/status?instance_id={{deviceId}}&campaign_id={{campaignId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "campaigns",
+                    "status"
+                  ],
+                  "query": [
+                    {
+                      "key": "instance_id",
+                      "value": "{{deviceId}}",
+                      "description": "معرّف الجهاز."
+                    },
+                    {
+                      "key": "campaign_id",
+                      "value": "{{campaignId}}",
+                      "description": "معرّف الحملة."
+                    }
+                  ]
+                }
+              },
+              "status": "Error",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": false,\n  \"error\": \"error message\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "حذف حملة — Delete campaign",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/campaigns/delete?instance_id={{deviceId}}&campaign_id={{campaignId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "campaigns",
+                "delete"
+              ],
+              "query": [
+                {
+                  "key": "instance_id",
+                  "value": "{{deviceId}}",
+                  "description": "معرّف الجهاز."
+                },
+                {
+                  "key": "campaign_id",
+                  "value": "{{campaignId}}",
+                  "description": "معرّف الحملة."
+                }
+              ]
+            },
+            "description": "بيحذف الحملة. مش موثق هل الحذف بيرجّع إحصاءاتها ولا لأ.\n\nالتوكن بيتضاف تلقائي كباراميتر `token` في الـquery من authorization الـcollection (API Key، اسم المتغير `apiKey`، من غير أي قيمة محفوظة)."
+          },
+          "response": [
+            {
+              "name": "200 — شكل الرد الموثق",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/campaigns/delete?instance_id={{deviceId}}&campaign_id={{campaignId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "campaigns",
+                    "delete"
+                  ],
+                  "query": [
+                    {
+                      "key": "instance_id",
+                      "value": "{{deviceId}}",
+                      "description": "معرّف الجهاز."
+                    },
+                    {
+                      "key": "campaign_id",
+                      "value": "{{campaignId}}",
+                      "description": "معرّف الحملة."
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"OK\",\n  \"response\": {}\n}"
+            },
+            {
+              "name": "خطأ — 400 / 401 / 403 / 404 / 463 / 500",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/campaigns/delete?instance_id={{deviceId}}&campaign_id={{campaignId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "campaigns",
+                    "delete"
+                  ],
+                  "query": [
+                    {
+                      "key": "instance_id",
+                      "value": "{{deviceId}}",
+                      "description": "معرّف الجهاز."
+                    },
+                    {
+                      "key": "campaign_id",
+                      "value": "{{campaignId}}",
+                      "description": "معرّف الحملة."
+                    }
+                  ]
+                }
+              },
+              "status": "Error",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": false,\n  \"error\": \"error message\"\n}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
