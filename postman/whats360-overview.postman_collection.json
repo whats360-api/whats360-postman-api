@@ -1,0 +1,724 @@
+{
+  "info": {
+    "_postman_id": "6f1d9c2a-0000-4000-8000-000000000002",
+    "name": "Whats360 WhatsApp API — Overview (ابدأ من هنا)",
+    "description": "## Whats360 WhatsApp API — ابدأ من هنا\n\nمجموعة قصيرة للبداية: تتأكد إن التوكن شغال، تفهم المصادقة، تعمل أول إرسال، وتعرف شكل الأخطاء.\n\n### الخطوات\n\n1. استورد `whats360-sandbox.postman_environment.json` (أو production) واختارها من فوق.\n2. حط `apiKey` = التوكن بتاعك من صفحة Developers في لوحة whats360.live، و`deviceId` = معرّف الجهاز.\n3. شغّل طلب **«أول 200 OK»** في الفولدر الأول.\n\n### المصادقة\n\n- كل طلب محتاج باراميتر `token` في الـquery. الـcollection متظبطة كـAPI Key بالاسم `apiKey` وبتتحقن في `token`، فمش محتاج تضيفه لكل طلب.\n- التوكن بيظهر مرة واحدة في اللوحة. لو ضاع، جدّده، والتوكن القديم بيبطّل شغل.\n- متحطش التوكن في collection بتشاركها، ولا في screenshot أو لوج.\n\n### شكل الرد\n\n```json\n{ \"success\": true, \"message\": \"...\", \"response\": {} }\n```\n\n```json\n{ \"success\": false, \"error\": \"error message\" }\n```\n\n### ملاحظات\n\n- `sandbox=true` مذكور في اللوحة للتجربة من غير إرسال حقيقي، لكنه غير متحقق. متعتمدش عليه لحماية أرقام حقيقية.\n- الفولدرات دي بتستخدم نفس الـendpoints الموثقة في collection المرجع، بس بالحد الأدنى.\n- المصادر: https://whats360.live · https://github.com/whats360-api/whats360-api-docs\n",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "version": "1.0.0"
+  },
+  "auth": {
+    "type": "apikey",
+    "apikey": [
+      {
+        "key": "key",
+        "value": "token",
+        "type": "string"
+      },
+      {
+        "key": "value",
+        "value": "{{apiKey}}",
+        "type": "string"
+      },
+      {
+        "key": "in",
+        "value": "query",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://whats360.live/api/v1",
+      "type": "string"
+    },
+    {
+      "key": "apiKey",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "deviceId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "campaignId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "jid",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. أول 200 OK — First 200",
+      "description": "الطلب ده أبسط حاجة تتأكد بيها إن التوكن شغال: قائمة الأجهزة. 200 معناها التوكن مقبول. 401 معناها التوكن غلط أو منتهي.",
+      "item": [
+        {
+          "name": "أول 200 OK — عرض الأجهزة",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/instances",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "instances"
+              ],
+              "query": [
+                {
+                  "key": "instance_id",
+                  "value": "",
+                  "description": "مش مطلوب هنا.",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "بيرجّع أجهزة الحساب. أول طلب تجربه بعد ما تحط `apiKey`.\n\nالاختبار بيقولك نجح ولا لأ من غير ما تفترض شكل الحقول."
+          },
+          "response": [
+            {
+              "name": "200 — شكل الرد الموثق",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/instances",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "instances"
+                  ],
+                  "query": [
+                    {
+                      "key": "instance_id",
+                      "value": "",
+                      "description": "مش مطلوب هنا.",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"OK\",\n  \"response\": {}\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"success = true\", function () {",
+                  "    var body = pm.response.json();",
+                  "    pm.expect(body.success).to.eql(true);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "2. المصادقة — Authentication",
+      "description": "التوكن بيتحط في باراميتر `token` في الـquery، مش في هيدر Authorization.\n\nالـcollection بتضيفه تلقائي كـAPI Key بالاسم `apiKey` (Authorization → API Key → Key = token, Value = {{apiKey}}, Add to = Query Params).\n\nالطلب اللي تحت متعطّل التوكن فيه (No Auth) عشان تشوف شكل 401.",
+      "item": [
+        {
+          "name": "توكن غلط / من غير توكن — 401",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/instances",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "instances"
+              ],
+              "query": []
+            },
+            "description": "الطلب ده من غير توكن (No Auth على مستوى الطلب). المفروض يرجع 401.\n\nلو رجع 200 يبقى في حاجة غلط في إعداد المصادقة عندك.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [
+            {
+              "name": "200 — شكل الرد الموثق",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/instances",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "instances"
+                  ],
+                  "query": []
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"OK\",\n  \"response\": {}\n}"
+            }
+          ]
+        },
+        {
+          "name": "قراءة الأجهزة بالتوكن — 200",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/instances",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "instances"
+              ],
+              "query": []
+            },
+            "description": "نفس الطلب بالتوكن من الـcollection. لو ده 200 واللي فوقه 401، يبقى التوكن شغال والمصادقة متظبطة."
+          },
+          "response": [
+            {
+              "name": "200 — شكل الرد الموثق",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/instances",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "instances"
+                  ],
+                  "query": []
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"OK\",\n  \"response\": {}\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "3. سيناريو كامل — إرسال أول رسالة",
+      "description": "السيناريو الكامل لأول استخدام:\n\n1. اقرأ الأجهزة وهات `instance_id` (أو خده من اللوحة).\n2. اتأكد إن الجهاز متصل.\n3. ابعت رسالة نص لرقمك انت.\n\nحط `deviceId` و`jid` في البيئة قبل ما تشغّل الخطوة 2 و3. الرقم اللي تبعت له لازم يكون موافق على استقبال رسائلك — ابعت لرقمك انت الأول.",
+      "item": [
+        {
+          "name": "1) اقرأ الأجهزة",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/instances",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "instances"
+              ],
+              "query": []
+            },
+            "description": "هات منه `instance_id` وحطه في `deviceId`. شكل الحقول جوه `response` مش موثق، فلو مش واضح خد المعرّف من اللوحة."
+          },
+          "response": [
+            {
+              "name": "200 — شكل الرد الموثق",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/instances",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "instances"
+                  ],
+                  "query": []
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"OK\",\n  \"response\": {}\n}"
+            }
+          ]
+        },
+        {
+          "name": "2) حالة الجهاز",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/instances/status?instance_id={{deviceId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "instances",
+                "status"
+              ],
+              "query": [
+                {
+                  "key": "instance_id",
+                  "value": "{{deviceId}}",
+                  "description": "معرّف الجهاز."
+                }
+              ]
+            },
+            "description": "اتأكد إن الجهاز متصل قبل الإرسال. لو مش متصل: /instances/connect وبعدها QR."
+          },
+          "response": [
+            {
+              "name": "200 — شكل الرد الموثق",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/instances/status?instance_id={{deviceId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "instances",
+                    "status"
+                  ],
+                  "query": [
+                    {
+                      "key": "instance_id",
+                      "value": "{{deviceId}}",
+                      "description": "معرّف الجهاز."
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"OK\",\n  \"response\": {}\n}"
+            }
+          ]
+        },
+        {
+          "name": "3) ابعت رسالة نص",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/send-text?instance_id={{deviceId}}&jid={{jid}}&msg=Hello%20from%20Whats360",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "send-text"
+              ],
+              "query": [
+                {
+                  "key": "instance_id",
+                  "value": "{{deviceId}}",
+                  "description": "معرّف الجهاز."
+                },
+                {
+                  "key": "jid",
+                  "value": "{{jid}}",
+                  "description": "معرّف المحادثة: <الرقم بالصيغة الدولية>@s.whatsapp.net"
+                },
+                {
+                  "key": "msg",
+                  "value": "Hello from Whats360",
+                  "description": "نص الرسالة."
+                }
+              ]
+            },
+            "description": "بيبعت رسالة حقيقية. استخدم رقمك انت في `jid`.\n\nلو رجع 463: التوثيق بيربطه بقيد من ناحية المستقبل، والتفسير غير متحقق. متحاولش «تعدي» الخطأ بإرسال تاني لنفس الرقم."
+          },
+          "response": [
+            {
+              "name": "200 — شكل الرد الموثق",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/send-text?instance_id={{deviceId}}&jid={{jid}}&msg=Hello%20from%20Whats360",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "send-text"
+                  ],
+                  "query": [
+                    {
+                      "key": "instance_id",
+                      "value": "{{deviceId}}",
+                      "description": "معرّف الجهاز."
+                    },
+                    {
+                      "key": "jid",
+                      "value": "{{jid}}",
+                      "description": "معرّف المحادثة: <الرقم بالصيغة الدولية>@s.whatsapp.net"
+                    },
+                    {
+                      "key": "msg",
+                      "value": "Hello from Whats360",
+                      "description": "نص الرسالة."
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"OK\",\n  \"response\": {}\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "4. الأخطاء الشائعة — Common errors",
+      "description": "أكواد الأخطاء دي من ملاحظات فنية، مش متحققة من الـAPI الحي. أكد كل كود في لوحتك قبل ما تبني عليه معالجة.\n\n| الكود | المعنى |\n|---|---|\n| 400 | طلب غير صحيح، زي باراميتر ناقص |\n| 401 | توكن غلط أو منتهي |\n| 403 | تجاوزت الحد (رسائل أو طلبات) |\n| 404 | الجهاز مش موجود |\n| 463 | مرتبط بالمستقبل — التفسير غير متحقق |\n| 500 | خطأ في السيرفر |\n\nالطلبات اللي تحت بتعيد إنتاج 400 و401 و404. 403 و463 و500 مش مضمون إنتاجهم من غير حالة حقيقية، فاتأكد منهم من اللوحة أو الدعم.",
+      "item": [
+        {
+          "name": "400 — باراميتر ناقص (msg فاضي)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/send-text?instance_id={{deviceId}}&jid={{jid}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "send-text"
+              ],
+              "query": [
+                {
+                  "key": "instance_id",
+                  "value": "{{deviceId}}",
+                  "description": "معرّف الجهاز."
+                },
+                {
+                  "key": "jid",
+                  "value": "{{jid}}",
+                  "description": "معرّف المحادثة."
+                }
+              ]
+            },
+            "description": "من غير `msg`. المتوقع 400 (باراميتر ناقص). لو رجع 200 يبقى الـAPI بيقبل رسالة فاضية، وده محتاج تأكيد."
+          },
+          "response": [
+            {
+              "name": "200 — شكل الرد الموثق",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/send-text?instance_id={{deviceId}}&jid={{jid}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "send-text"
+                  ],
+                  "query": [
+                    {
+                      "key": "instance_id",
+                      "value": "{{deviceId}}",
+                      "description": "معرّف الجهاز."
+                    },
+                    {
+                      "key": "jid",
+                      "value": "{{jid}}",
+                      "description": "معرّف المحادثة."
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"OK\",\n  \"response\": {}\n}"
+            }
+          ]
+        },
+        {
+          "name": "401 — من غير توكن",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/instances",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "instances"
+              ],
+              "query": []
+            },
+            "description": "بدون توكن. المتوقع 401.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [
+            {
+              "name": "200 — شكل الرد الموثق",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/instances",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "instances"
+                  ],
+                  "query": []
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"OK\",\n  \"response\": {}\n}"
+            }
+          ]
+        },
+        {
+          "name": "404 — جهاز مش موجود",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/instances/status?instance_id=device-that-does-not-exist",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "instances",
+                "status"
+              ],
+              "query": [
+                {
+                  "key": "instance_id",
+                  "value": "device-that-does-not-exist",
+                  "description": "معرّف مش موجود بالعمد."
+                }
+              ]
+            },
+            "description": "معرّف جهاز مش موجود. المتوقع 404 حسب الملاحظات الفنية."
+          },
+          "response": [
+            {
+              "name": "200 — شكل الرد الموثق",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/instances/status?instance_id=device-that-does-not-exist",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "instances",
+                    "status"
+                  ],
+                  "query": [
+                    {
+                      "key": "instance_id",
+                      "value": "device-that-does-not-exist",
+                      "description": "معرّف مش موجود بالعمد."
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"OK\",\n  \"response\": {}\n}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
