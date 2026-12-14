@@ -1,0 +1,104 @@
+{
+  "name": "Whats360 WhatsApp API — Postman package",
+  "version": "1.0.0",
+  "generated": "2026-12-15",
+  "base_url": "https://whats360.live/api/v1",
+  "auth": {
+    "type": "api-key",
+    "key": "token",
+    "value": "{{apiKey}}",
+    "in": "query"
+  },
+  "workspace": {
+    "name": "Whats360 WhatsApp API",
+    "visibility": "public",
+    "url": "https://www.postman.com/whats360team-7003697/whats360-whatsapp-api/overview",
+    "readme_document": "https://www.postman.com/whats360team-7003697/whats360-whatsapp-api/document/a9a0959e-3660-495e-87da-17be13e9771d",
+    "team_profile": "https://www.postman.com/whats360team-7003697"
+  },
+  "collections": [
+    {
+      "name": "Whats360 WhatsApp API — API Reference",
+      "file": "postman/whats360-api-reference.postman_collection.json",
+      "requests": 22,
+      "url": "https://www.postman.com/whats360team-7003697/whats360-whatsapp-api/collection/y22x9cm/whats360-whatsapp-api-api-reference"
+    },
+    {
+      "name": "Whats360 WhatsApp API — Overview (ابدأ من هنا)",
+      "file": "postman/whats360-overview.postman_collection.json",
+      "requests": 9,
+      "url": "https://www.postman.com/whats360team-7003697/whats360-whatsapp-api/collection/jbpd3h3/whats360-whatsapp-api-overview"
+    }
+  ],
+  "environments": [
+    {
+      "name": "Whats360 — Sandbox",
+      "file": "postman/whats360-sandbox.postman_environment.json",
+      "variables": [
+        "baseUrl",
+        "apiKey",
+        "deviceId",
+        "campaignId",
+        "jid",
+        "sandbox"
+      ]
+    },
+    {
+      "name": "Whats360 — Production",
+      "file": "postman/whats360-production.postman_environment.json",
+      "variables": [
+        "baseUrl",
+        "apiKey",
+        "deviceId",
+        "campaignId",
+        "jid"
+      ]
+    }
+  ],
+  "coverage": {
+    "messages": 5,
+    "devices": 8,
+    "campaigns": 9,
+    "total_endpoints": 22
+  },
+  "documentation": {
+    "en": [
+      "01-workspace-and-visibility.md",
+      "02-collection-authorization.md",
+      "03-collection-variables.md",
+      "04-environments.md",
+      "05-request-anatomy.md",
+      "06-running-a-request.md",
+      "07-errors-and-responses.md"
+    ],
+    "ar": [
+      "01-workspace-and-visibility.md",
+      "02-collection-authorization.md",
+      "03-collection-variables.md",
+      "04-environments.md",
+      "05-request-anatomy.md",
+      "06-running-a-request.md",
+      "07-errors-and-responses.md"
+    ],
+    "pdf": "docs/whats360-postman-package.pdf"
+  },
+  "assets": [
+    "01-collection-overview.png",
+    "02-collection-auth.png",
+    "03-collection-variables.png",
+    "04-env-sandbox.png",
+    "05-env-production.png",
+    "06-workspace-overview.png",
+    "07-workspace-settings.png",
+    "08-request-send-text.png",
+    "09-team-profile-settings.png",
+    "10-publisher-profile.png"
+  ],
+  "checks": {
+    "no_keys_or_tokens": true,
+    "no_phone_numbers": true,
+    "schema": "Postman Collection v2.1 (validated)",
+    "api_key_value_stored": false
+  },
+  "repo": "https://github.com/whats360-api/whats360-postman-api"
+}
